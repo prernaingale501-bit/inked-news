@@ -11,7 +11,7 @@
 
 ---
 
-**NewsOnTip** scrapes thousands of articles daily, uses AI to optimize and summarize them, and serves them through a beautiful React Native mobile app and a sleek web platform.
+**NewsOnTip** scrapes thousands of articles daily, uses AI to optimize and summarize them, and serves them through a beautiful React Native mobile app and a sleek web platform........
 
 ## 🏗️ Project Architecture :-
 
