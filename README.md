@@ -9,7 +9,7 @@
   [![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)](https://mongodb.com/)
 </div>
 
----
+--------
 
 **NewsOnTip** scrapes thousands of articles daily, uses AI to optimize and summarize them, and serves them through a beautiful React Native mobile app and a sleek web platform........
 
