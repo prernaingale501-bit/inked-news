@@ -172,7 +172,7 @@ router.post("/login", async (req, res) => {
         .json({ success: false, error: "Invalid email or password" });
     }
 
-    if (user.passwordHash && !user.verifyPassword(password)) {
+    if (!user.verifyPassword(password)) {
       return res
         .status(401)
         .json({ success: false, error: "Invalid email or password" });

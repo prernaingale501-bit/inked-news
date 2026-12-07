@@ -36,6 +36,10 @@ class RssSpider(scrapy.Spider):
         super().__init__(*args, **kwargs)
         self.rss_enabled = os.getenv('ENABLE_RSS', 'true').lower() == 'true'
 
+    async def start(self):
+        for request in self.start_requests():
+            yield request
+
     def start_requests(self):
         if not self.rss_enabled:
             self.logger.info("RSS scraping disabled via ENABLE_RSS env var.")
@@ -99,12 +103,17 @@ class RssSpider(scrapy.Spider):
                     url=link,
                     callback=self.parse_article,
                     meta={'item': item},
-                    errback=lambda f: (setattr(f.request.meta['item'], 'detailed_description', f.request.meta['item']['description']),),
+                    errback=self.use_feed_description,
                     dont_filter=True,
                 )
             else:
                 item['detailed_description'] = description
                 yield item
+
+    def use_feed_description(self, failure):
+        item = failure.request.meta['item']
+        item['detailed_description'] = item['description']
+        return item
 
     def parse_article(self, response):
         item = response.meta['item']

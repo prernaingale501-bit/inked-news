@@ -3,6 +3,7 @@ import sys
 import threading
 import time
 import datetime
+from typing import Annotated
 import uvicorn
 
 from fastapi import FastAPI, Query
@@ -31,8 +32,8 @@ def read_root():
 
 @app.post("/trigger-scrape")
 def trigger_scrape(
-    spider_name: str = Query(default="rss"),
-    use_apis: bool = Query(default=True, description="Also run API-based fetchers")
+    spider_name: str = "rss",
+    use_apis: Annotated[bool, Query(description="Also run API-based fetchers")] = True
 ):
     """
     Trigger the full scrape cycle:
