@@ -44,6 +44,7 @@ const corsOptions = {
     "http://localhost:3000",
     "https://inkedfact.online",
     "https://www.inkedfact.online",
+    "https://inked-news-frontend.onrender.com",
   ],
   optionsSuccessStatus: 200,
 };
