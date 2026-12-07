@@ -1,10 +1,10 @@
+
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const { connectDB } = require("./config/db");
-require("./config/firebase"); // Initialize Firebase Admin
+require("./config/firebase");
 
-// Import Route Handlers
 const authRoutes = require("./routes/auth.routes");
 const userRoutes = require("./routes/user.routes");
 const feedRoutes = require("./routes/feed.routes");
@@ -18,23 +18,24 @@ const { Server } = require("socket.io");
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Create HTTP server for Socket.io
 const server = http.createServer(app);
+
 const io = new Server(server, {
   cors: {
-    origin: "*", // allow all origins for the app
+    origin: "*",
     methods: ["GET", "POST"]
   }
 });
-app.set('io', io);
 
-io.on('connection', (socket) => {
-  console.log('⚡ Client connected:', socket.id);
-  socket.on('disconnect', () => {
-    console.log('⚡ Client disconnected:', socket.id);
+app.set("io", io);
+
+io.on("connection", (socket) => {
+  console.log("Client connected:", socket.id);
+
+  socket.on("disconnect", () => {
+    console.log("Client disconnected:", socket.id);
   });
 });
-
 
 // Middleware
 const corsOptions = {
@@ -46,10 +47,28 @@ const corsOptions = {
   ],
   optionsSuccessStatus: 200,
 };
+
 app.use(cors(corsOptions));
 app.use(express.json());
 
-// Mount API Routes
+// Homepage route
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "NewsPulse Main Backend is running successfully!",
+    status: "online"
+  });
+});
+
+// Health check route
+app.get("/health", (req, res) => {
+  res.status(200).json({
+    success: true,
+    status: "healthy"
+  });
+});
+
+// API Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/user", userRoutes);
 app.use("/api", feedRoutes);
@@ -57,14 +76,18 @@ app.use("/api/admin", adminRoutes);
 app.use("/api/interactions", interactionRoutes);
 app.use("/api", marketingRoutes);
 
-// Connect to Database & Start Server
+// Start Server
 const startServer = async () => {
-  await connectDB();
-  server.listen(PORT, () => {
-    console.log(
-      `🚀 Main Backend Serving API running on http://localhost:${PORT}`,
-    );
-  });
+  try {
+    await connectDB();
+
+    server.listen(PORT, "0.0.0.0", () => {
+      console.log(`Backend running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Server startup failed:", error);
+    process.exit(1);
+  }
 };
 
 startServer();
